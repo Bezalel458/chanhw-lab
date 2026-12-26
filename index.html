@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for dr chan hwei wuen &middot; lead, precision medicine, cipeh</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the inherited retinal disease work, and where I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>Noncancerous Monogenic Mimics of Noninfectious Posterior Uveitis</i>, Anas, Browning, Chan, Reynolds, Procopio, Mahroo &amp; Pulido, American Journal of Ophthalmology 284, 2026, pp. 171-180.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">Inherited retinal disease misdiagnosed as noninfectious posterior uveitis.<span class="sting">the asymmetry of harm is the argument, and it is stronger than the frequency argument.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The clinical case is made plainly: mistake an inherited retinal dystrophy for uveitis and the patient gets years of corticosteroids or immunosuppression for no benefit and real harm; mistake uveitis for a dystrophy and treatable inflammation goes untreated.</p>
+          <p>What I find useful about the framing is that it does not rest on the mimics being common. <em>It rests on the costs of the two errors being very unequal</em>, which changes the decision threshold rather than the diagnosis. A test does not need to be frequently positive to be worth doing when one of the two mistakes is much more expensive than the other.</p>
+          <p>That is a quantitative statement and it can be made explicit. If the harm ratio between the two errors is roughly known, the threshold prevalence above which electrophysiology or genetic testing is worth doing follows directly, and it will be far lower than clinical intuition suggests. A short decision-analytic appendix would turn the consensus recommendation into a number.</p>
+          <p class="why">the recommendation is already right; expressing it as a threshold would make it portable.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">Genotype-phenotype correlation and precision medicine in IRD.<span class="sting">penetrance measured in families ascertained through an affected person is biased upward, always.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>As precision medicine moves from confirming a diagnosis to predicting a course, penetrance stops being a footnote and becomes the thing a patient is actually told.</p>
+          <p>There is a structural problem with almost every penetrance estimate in the literature, and it is not anyone&rsquo;s mistake. <em>Families enter the literature because someone in them was affected.</em> A family carrying the same variant in which nobody developed disease never presents, never gets sequenced, and never appears in the denominator. So the estimate is conditioned on at least one affected member, and that condition inflates it.</p>
+          <p>The next tab simulates a variant with a true penetrance of 40 per cent and estimates it three ways: a population survey, families ascertained through a single affected proband, and a clinic series where families come to attention more readily the more affected members they have. The three answers come out at 40, 46 and 55 per cent, from identical underlying biology.</p>
+          <p>Population biobanks are the correction, because they sample genotype first. Where the comparison has been done, in cardiomyopathy and hearing loss, biobank penetrance has often come out dramatically lower than the clinical literature, and I would expect the same in IRD.</p>
+          <p class="why">this is the number a patient hears, and it is the one most likely to be wrong.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">The eye responds in a limited number of patterned ways to any insult.<span class="sting">that is a statement about an information bottleneck, and it bounds what any imaging classifier can do.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The sentence that opens the paper is, I think, the most interesting thing in it, and it has an implication beyond the clinical one.</p>
+          <p>If many distinct causes produce a small number of retinal appearances, then <em>the mapping from cause to image is many-to-one and no classifier operating on the image alone can invert it</em>, however good. That is a property of the retina rather than of the method, and it puts a ceiling on fundus-based AI that more data will not raise.</p>
+          <p>It also says where the effort should go: the information that breaks the tie is not in the colour photograph, it is in electrophysiology, genetics, autofluorescence and the time course. A model with access to those should beat an image-only model by a margin set by how much of the ambiguity they resolve, and that margin is measurable.</p>
+          <p class="why">it reframes a diagnostic difficulty as a bound, which is a more useful thing to know.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">I am a 2026 biomedical engineering graduate now in R&amp;D at Siemens Healthineers. Precision medicine in a rare disease setting is where careful statistics matter most, because the sample sizes are small and the conclusions are given to individual patients.</p>
+    <p class="lead">My own work has been on the measurement and pipeline side: an automated FSL and Luigi diffusion pipeline at University Medical Center Groningen run unattended across a cohort, and a final-year thesis estimating subject-specific haemodynamic response functions in ADNI.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>one variant, three ways of finding it</h2></div>
+    <p class="mine"><b>The true penetrance below is fixed at 40%.</b> Every simulated carrier has exactly the same 40% chance of being affected. All that changes is how families come to medical attention. <span class="eq">P(affected | carrier, ascertained) &gt; P(affected | carrier)</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated penetrance estimates under three ascertainment schemes" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="ascertainment">
+        <button id="s-pop" aria-pressed="false">population survey</button>
+        <button id="s-prob" aria-pressed="true">through a proband</button>
+        <button id="s-clin" aria-pressed="false">clinic series</button>
+      </span>
+      <span class="hint" id="hint">ascertained through an affected proband: the estimate lands well above the true 40%.</span>
+    </div>
+    <p class="caveat">Simulation of ascertainment bias, not a reanalysis of any published estimate. Carrier families of four siblings are generated with a true penetrance of 0.40. Population survey samples families regardless of phenotype; proband ascertainment keeps families with at least one affected member; clinic series selects families with probability proportional to the number affected. No correction for ascertainment is applied in any arm.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>Penetrance estimated from clinically ascertained families is <strong>biased upward by the act of ascertainment</strong>, and no amount of extra families fixes it, because every new family enters through the same filter.</p>
+    <p>The size of the bias depends on how families are found, so <strong>two honest studies of the same variant can disagree substantially</strong> without either being wrong.</p>
+    <p>Corrections exist, including the classical proband and singles methods, but they require the ascertainment scheme to be recorded, which is <strong>often not reported</strong>.</p>
+    <p>Genotype-first population biobanks avoid the problem by construction, and where the comparison has been run in other diseases, <strong>biobank penetrance has come out far lower</strong> than the clinical literature.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>An automated FSL and Luigi diffusion pipeline at UMCG Groningen, run unattended across a cohort.</div></li>
+      <li><span>02</span><div>Subject-specific haemodynamic response estimation from resting-state fMRI in ADNI.</div></li>
+      <li><span>03</span><div>A habit of asking how subjects entered a dataset before asking what the dataset shows.</div></li>
+      <li><span>04</span><div>Reproducible analysis in Python and R, version controlled and documented.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the inherited retinal disease work, and where I could contribute.","Why a penetrance of <b>40%</b> gets reported as 55%.","Four years of imaging pipelines and cohort statistics."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+
+function axes(c,L,R,T,B){ c.strokeStyle=col.rule; c.lineWidth=1;
+  c.beginPath(); c.moveTo(L,B); c.lineTo(R,B); c.moveTo(L,T); c.lineTo(L,B); c.stroke(); }
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){ if(!qw) return; qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qCost(); else if(qsel===1) qAsc(); else qBott();
+  qx.globalAlpha=1; }
+function qCost(){
+  lab(qx,qw*0.04,qh*0.13,"unequal mistakes",col.ink,11);
+  const y1=qh*0.40, y2=qh*0.68;
+  chip(qx,qw*0.08,y1-16,qw*0.26,32,"IRD called uveitis","hot");
+  chip(qx,qw*0.08,y2-16,qw*0.26,32,"uveitis called IRD","");
+  lab(qx,qw*0.38,y1,"years of immunosuppression, no benefit",col.accent2,10);
+  lab(qx,qw*0.38,y2,"treatable inflammation untreated",col.muted,10);
+  lab(qx,qw*0.04,qh*0.90,"the threshold follows from the ratio",col.accent,10);
+}
+function qAsc(){
+  lab(qx,qw*0.04,qh*0.13,"families nobody ever sees",col.ink,11);
+  const rr=rng(13);
+  for(let f=0;f<6;f++){
+    const x=qw*(0.12+(f%3)*0.28), y=qh*(0.38+Math.floor(f/3)*0.28);
+    let anyAff=false;
+    const aff=[];
+    for(let k=0;k<4;k++){ const a=rr()<0.4; aff.push(a); if(a) anyAff=true; }
+    for(let k=0;k<4;k++){
+      const px=x+k*qw*0.045;
+      qx.globalAlpha=(.25+.75*qm)*(anyAff?1:0.22);
+      qx.fillStyle=aff[k]?col.accent:col.rule;
+      qx.beginPath(); qx.arc(px,y,4.2,0,Math.PI*2); qx.fill();
+    }
+    if(!anyAff){ qx.globalAlpha=(.25+.75*qm)*0.5;
+      lab(qx,x+qw*0.17,y,"never seen",col.muted,9.5); }
+    qx.globalAlpha=.25+.75*qm;
+  }
+  lab(qx,qw*0.04,qh*0.92,"orange = affected. faded families never enter the denominator.",col.muted,10);
+}
+function qBott(){
+  lab(qx,qw*0.04,qh*0.13,"many causes, few appearances",col.ink,11);
+  const lx=qw*0.14, rx2=qw*0.84, midx=qw*0.50;
+  for(let i=0;i<6;i++){
+    const y=qh*(0.28+i*0.095);
+    qx.strokeStyle=col.rule; qx.globalAlpha=(.25+.75*qm)*0.6; qx.lineWidth=1.1;
+    qx.beginPath(); qx.moveTo(lx,y); qx.lineTo(midx,qh*0.56); qx.stroke();
+  }
+  qx.globalAlpha=.25+.75*qm;
+  qx.fillStyle=col.accent;
+  qx.beginPath(); qx.arc(midx,qh*0.56,6,0,Math.PI*2); qx.fill();
+  qx.strokeStyle=col.accent; qx.lineWidth=2;
+  qx.beginPath(); qx.moveTo(midx,qh*0.56); qx.lineTo(rx2,qh*0.56); qx.stroke();
+  lab(qx,qw*0.04,qh*0.22,"causes",col.muted,10);
+  lab(qx,rx2,qh*0.48,"one appearance",col.accent,10,"right");
+  lab(qx,qw*0.04,qh*0.90,"no image-only classifier inverts this",col.accent2,10);
+}
+
+const capc=document.getElementById("cap"), cx=capc.getContext("2d");
+let cw2=0,ch2=0, scheme=1;
+const TRUE_P=0.40, SIB=4;
+let res={est:0,fams:0,carriers:0,affected:0,dist:[]};
+function recompute(){
+  const r=rng(4040), NF=4000;
+  let keptA=0, keptN=0, nf=0;
+  const dist=new Array(SIB+1).fill(0);
+  for(let i=0;i<NF;i++){
+    let a=0;
+    for(let k=0;k<SIB;k++) if(r()<TRUE_P) a++;
+    let keep=false;
+    if(scheme===0) keep=true;
+    else if(scheme===1) keep=(a>=1);
+    else keep=(r() < a/SIB);
+    if(keep){ nf++; keptA+=a; keptN+=SIB; dist[a]++; }
+  }
+  res={est: keptN?keptA/keptN:0, fams:nf, carriers:keptN, affected:keptA, dist:dist};
+}
+function capResize(){ const r=fitCanvas(capc); if(r){ cw2=r.width; ch2=r.height; } }
+function capFrame(){
+  if(!cw2) return;
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.10,R=cw2*0.60,T=ch2*0.16,B=ch2*0.80;
+  axes(cx,L,R,T,B);
+  const mx=Math.max.apply(null,res.dist)||1;
+  const bw=(R-L)/(SIB+1);
+  for(let i=0;i<=SIB;i++){
+    const x=L+i*bw, hgt=(res.dist[i]/mx)*(B-T);
+    cx.fillStyle = i===0?col.rule:col.accent;
+    cx.globalAlpha = i===0?0.40:0.72;
+    cx.fillRect(x+3,B-hgt,bw-6,hgt);
+    cx.globalAlpha=1;
+    lab(cx,x+bw/2,B+18,i+"",col.muted,10,"center");
+  }
+  lab(cx,L,T-10,"families in the study",col.muted,10);
+  lab(cx,(L+R)/2,B+38,"affected siblings out of 4",col.muted,10,"center");
+  const tx=L+(R-L)*(TRUE_P*(SIB+1)/(SIB+1));
+  const rx=R+cw2*0.07;
+  cx.save(); cx.textAlign="left";
+  cx.font="600 "+Math.round(Math.min(cw2*0.080,34))+"px "+MONO;
+  cx.fillStyle = res.est>0.46?col.accent2:col.accent; cx.textBaseline="middle";
+  cx.fillText((res.est*100).toFixed(0)+"%", rx, T+28);
+  cx.restore();
+  lab(cx,rx,T+58,"penetrance, as estimated",col.ink,10.5);
+  lab(cx,rx,T+80,"true value 40%",col.muted,10);
+  lab(cx,rx,T+100,res.fams+" families in the series",col.muted,10);
+  lab(cx,rx,T+118,["population survey","through a proband","clinic series"][scheme],col.muted,10);
+  lab(cx,rx,T+144,"biology identical in all three",col.accent,10.5);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("s-pop",scheme===0); press("s-prob",scheme===1); press("s-clin",scheme===2);
+  recompute();
+  document.getElementById("hint").textContent =
+    ["population survey","ascertained through a proband","clinic series"][scheme]+": estimated penetrance "+
+    (res.est*100).toFixed(0)+"%, against a true 40%.";
+}
+document.getElementById("s-pop").onclick=()=>{scheme=0;upd();};
+document.getElementById("s-prob").onclick=()=>{scheme=1;upd();};
+document.getElementById("s-clin").onclick=()=>{scheme=2;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
